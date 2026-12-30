@@ -15,9 +15,10 @@ class SearchServiceTest {
     private SearchService searchService;
 
     @Test
-    @DisplayName("기본 분석기는 붙여 쓴 한글을 나누지 못한다")
+    @DisplayName("nori로 쪼개면 붙여 쓴 상품도 찾는다")
     void t1() {
-        assertThat(count("노트북")).isEqualTo(1);
+        assertThat(count("노트북")).isEqualTo(5);
+        assertThat(count("삼성 노트북")).isEqualTo(2);
     }
 
     private long count(String keyword) {
