@@ -42,7 +42,8 @@ public class SearchService {
         log.debug("검색용 상품 {}건 저장", products.size());
     }
 
-    public Page<SearchProduct> search(@NotBlank String keyword, Pageable pageable) {
-        return searchProductRepository.findByName(keyword, pageable);
+    public Page<SearchProduct> search(@NotBlank String keyword, String category, Pageable pageable) {
+        if(category == null) return searchProductRepository.findByName(keyword, pageable);
+        return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
     }
 }
