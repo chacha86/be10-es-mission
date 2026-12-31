@@ -1,6 +1,8 @@
 package com.back.domain.product.service;
 
 import com.back.domain.product.entity.Product;
+import com.back.domain.product.event.EventPublisher;
+import com.back.domain.product.event.ProductCreatedEvent;
 import com.back.domain.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -11,7 +13,10 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class ProductService {
+
+    private final EventPublisher eventPublisher;
     private final ProductRepository productRepository;
+
 
     public long count() {
         return productRepository.count();
@@ -24,6 +29,13 @@ public class ProductService {
     @Transactional
     public Product create(String name, String category, String description, int price) {
         Product product = productRepository.save(new Product(name, category, description, price));
+
+        eventPublisher.publish(new ProductCreatedEvent(
+                product.getId().toString(),
+                product.getName(),
+                product.getDescription(),
+                product.getCategory()
+        ));
 
         return product;
     }

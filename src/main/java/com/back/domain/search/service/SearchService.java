@@ -38,18 +38,15 @@ public class SearchService {
         log.debug("검색용 상품 {}건 저장", products.size());
     }
 
+    public SearchProduct save(SearchProduct searchProduct) {
+        return searchProductRepository.save(searchProduct);
+    }
+
     public Page<SearchProduct> search(SearchProductCondition condition, Pageable pageable) {
         if (condition.isAllCategory())
-            return searchProductByName(condition, pageable);
+            return searchProductRepository.findByName(condition.keyword(), pageable);
 
-        return searchProductByNameAndCategory(condition, pageable);
-    }
-
-    private Page<SearchProduct> searchProductByName(SearchProductCondition condition, Pageable pageable) {
-        return searchProductRepository.findByName(condition.keyword(), pageable);
-    }
-
-    private Page<SearchProduct> searchProductByNameAndCategory(SearchProductCondition condition, Pageable pageable) {
-        return searchProductRepository.findByNameAndCategory(condition.keyword(), condition.category(), pageable);
+        return searchProductRepository.findByNameAndCategory(
+                condition.keyword(), condition.category(), pageable);
     }
 }
