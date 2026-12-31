@@ -1,4 +1,7 @@
 {
+  "index": {
+    "max_ngram_diff": 19
+  },
   "analysis": {
     "analyzer": {
       "korean_index_analyzer": {
@@ -7,6 +10,14 @@
         "filter": [
           "lowercase",
           "nori_part_of_speech"
+        ]
+      },
+      "autocomplete_analyzer": {
+        "type": "custom",
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "edge_ngram_filter"
         ]
       },
       "korean_search_analyzer": {
@@ -30,6 +41,11 @@
       }
     },
     "filter": {
+      "edge_ngram_filter": {
+        "type": "edge_ngram",
+        "min_gram": 1,
+        "max_gram": 20
+      },
       "synonym_graph_filter": {
         "type": "synonym_graph",
         "synonyms": [
