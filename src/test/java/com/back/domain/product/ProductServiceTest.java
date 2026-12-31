@@ -1,6 +1,6 @@
 package com.back.domain.product;
 
-import com.back.domain.product.service.ProductService;
+import com.back.domain.product.product.service.ProductService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

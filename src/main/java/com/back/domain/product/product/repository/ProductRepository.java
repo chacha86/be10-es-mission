@@ -1,6 +1,6 @@
-package com.back.domain.product.repository;
+package com.back.domain.product.product.repository;
 
-import com.back.domain.product.entity.Product;
+import com.back.domain.product.product.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
