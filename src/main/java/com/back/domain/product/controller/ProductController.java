@@ -36,7 +36,7 @@ public class ProductController {
         );
     }
 
-    @PostMapping(params = "keyword")
+    @GetMapping(params = "keyword")
     public List<Product> search(@RequestParam @NotBlank String keyword){
         return productService.search(keyword);
     }
