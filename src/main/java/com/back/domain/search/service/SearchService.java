@@ -43,8 +43,18 @@ public class SearchService {
     }
 
     public Page<SearchProduct> search(@NotBlank String keyword, String category, Pageable pageable) {
-        if(category == null) return searchProductRepository.findByName(keyword, pageable);
-        return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+        Page<SearchProduct> result;
+
+        if(category == null){
+            result = searchProductRepository.findByName(keyword, pageable);
+            if(result.getTotalElements() == 0) result = searchProductRepository.findByNameFuzzy(keyword, pageable);
+        }
+        else{
+            result =  searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+            if(result.getTotalElements() == 0) result = searchProductRepository.findByNameAndCategoryFuzzy(keyword, category, pageable);
+        }
+
+        return result;
     }
 
     public void save(Product product) {
