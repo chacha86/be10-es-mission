@@ -1,5 +1,6 @@
 package com.back.domain.product.entity;
 
+import com.back.share.product.dto.ProductDto;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,5 +25,9 @@ public class Product {
         this.category = category;
         this.description = description;
         this.price = price;
+    }
+
+    public ProductDto toDto(){
+        return new ProductDto(getId(), getName() ,getCategory(), getDescription(), getPrice());
     }
 }

@@ -1,7 +1,7 @@
 package com.back.domain.search.document;
 
 import com.back.domain.product.entity.Product;
-
+import com.back.share.product.dto.ProductDto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.data.annotation.Id;
@@ -25,6 +25,14 @@ public class SearchProduct {
     private String category;
 
     public static SearchProduct from(Product product){
+        return new SearchProduct(
+                String.valueOf(product.getId()),
+                product.getName(),
+                product.getCategory()
+        );
+    }
+
+    public static SearchProduct from(ProductDto product){
         return new SearchProduct(
                 String.valueOf(product.getId()),
                 product.getName(),

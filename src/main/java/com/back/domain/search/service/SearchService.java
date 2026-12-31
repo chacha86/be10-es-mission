@@ -3,6 +3,7 @@ package com.back.domain.search.service;
 import com.back.domain.product.repository.ProductRepository;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.repository.SearchProductRepository;
+import com.back.share.product.dto.ProductDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -37,8 +38,9 @@ public class SearchService {
         log.debug("검색용 상품 {}건 저장", products.size());
     }
 
-    public Page<SearchProduct> search(String keyword, Pageable pageable){
-        return searchProductRepository.findByName(keyword, pageable);
+    public void save(ProductDto dto){
+        searchProductRepository.save(SearchProduct.from(dto));
+        log.debug("검색용 상품 " +  dto.getName() + "저장");
     }
 
     public Page<SearchProduct> searchUseCategory(String keyword, String category, Pageable pageable){
