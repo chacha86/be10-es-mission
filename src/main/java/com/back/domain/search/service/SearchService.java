@@ -22,8 +22,11 @@ public class SearchService {
     private final SearchProductRepository searchProductRepository;
     private final ElasticsearchOperations elasticsearchOperations;
 
-    public Page<SearchProduct> search(String keyword, Pageable pageable) {
-        return searchProductRepository.findByName(keyword, pageable);
+    public Page<SearchProduct> search(String keyword, String category, Pageable pageable) {
+        if(category==null) {
+            return searchProductRepository.findByName (keyword, pageable);
+        }
+        return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
     }
 
     // 검색용 사본을 비우고, 상품을 모두 다시 옮긴다 (연습용)
