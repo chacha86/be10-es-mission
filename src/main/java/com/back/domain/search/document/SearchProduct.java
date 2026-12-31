@@ -1,4 +1,40 @@
 package com.back.domain.search.document;
 
+import com.back.domain.product.entity.Product;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.elasticsearch.annotations.Document;
+import org.springframework.data.elasticsearch.annotations.Field;
+import org.springframework.data.elasticsearch.annotations.FieldType;
+import org.springframework.data.elasticsearch.annotations.Setting;
+
+@Getter
+@AllArgsConstructor
+@Document(indexName = "products")
+@Setting(settingPath = "elasticsearch/products-settings.json")
 public class SearchProduct {
+
+    @Id
+    private String id;
+
+    @Field(type = FieldType.Text, analyzer = "korean_index_analyzer")
+    private String name;
+
+    @Field(type = FieldType.Text)
+    private String description;
+
+    @Field(type = FieldType.Keyword)
+    private String category;
+
+    public static SearchProduct from(Product product) {
+        return new SearchProduct(
+                product.getId().toString(),
+                product.getName(),
+                product.getDescription(),
+                product.getCategory()
+        );
+    }
 }
+
+

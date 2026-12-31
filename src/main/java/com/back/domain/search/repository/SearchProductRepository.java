@@ -1,4 +1,13 @@
 package com.back.domain.search.repository;
 
-public interface SearchProductRepository {
+import com.back.domain.search.document.SearchProduct;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
+
+public interface SearchProductRepository extends
+        ElasticsearchRepository<SearchProduct, String> {
+
+    Page<SearchProduct> findByName(@NotBlank String keyword, Pageable pageable);
 }
