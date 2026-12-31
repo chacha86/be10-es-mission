@@ -70,4 +70,10 @@ class SearchServiceTest {
         assertThat(count("놑트북")).isEqualTo(4);
         assertThat(count("키볻드")).isEqualTo(0);
     }
+
+    @Test
+    @DisplayName("앞글자만 쳐도 후보가 나온다")
+    void t6() {
+        assertThat(searchService.autoComplete("노트")).containsExactlyInAnyOrder("노트북파우치", "노트 북커버", "삼성 노트북 펜");
+    }
 }
