@@ -1,6 +1,8 @@
 package com.back.domain.search.service;
 
+import com.back.domain.product.entity.Product;
 import com.back.domain.product.service.ProductService;
+import com.back.domain.search.repository.SearchProductRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,9 @@ class SearchServiceTest {
 
     @Autowired
     private ProductService productService;
+
+    @Autowired
+    private SearchProductRepository searchProductRepository;
 
     @Test
     @DisplayName("nori로 쪼개면 붙여 쓴 상품도 찾는다")
@@ -42,5 +47,20 @@ class SearchServiceTest {
         productService.create("갤럭시워치", "전자기기", "새 상품", 300000);
 
         assertThat(count("갤럭시")).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("갤노트로 검색하면 갤럭시노트가 나온다")
+    void t4() {
+        Product product = productService.create("갤럭시노트", "전자기기", "새 상품", 1200000);
+
+        try {
+            assertThat(searchService.search("갤노트", null, PageRequest.of(0, 10)).getContent())
+                    .extracting("name")
+                    .containsExactly("갤럭시노트");
+        } finally {
+            // 다른 테스트의 검색 결과 수에 영향을 주지 않도록 지운다
+            searchProductRepository.deleteById(String.valueOf(product.getId()));
+        }
     }
 }
