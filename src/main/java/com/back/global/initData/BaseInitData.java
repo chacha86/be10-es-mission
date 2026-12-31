@@ -1,6 +1,7 @@
 package com.back.global.initData;
 
 import com.back.domain.product.service.ProductService;
+import com.back.domain.search.service.SearchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -10,11 +11,13 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class BaseInitData {
     private final ProductService productService;
+    private final SearchService searchService;
 
     @Bean
     public ApplicationRunner baseInitDataRunner() {
         return args -> {
             work1();
+            searchService.syncAll();
         };
     }
 
