@@ -30,12 +30,19 @@ public class SearchService {
 
     public Page<SearchProduct> search(String keyword, String category, Pageable pageable) {
 
-        if (category == null || category.isBlank()) {
-            return searchProductRepository.findByName(keyword, pageable);
+        if (category != null && !category.isBlank()) {
+            return searchProductRepository.findByNameAndCategory(keyword, category,pageable);
         }
 
-        return searchProductRepository.findByNameAndCategory(
-                keyword, category, pageable);
+        Page<SearchProduct> result =
+                searchProductRepository.findByName(keyword, pageable);
+
+        if (result.getTotalElements() == 0) {
+            return searchProductRepository.findByNameFuzzy(
+                    keyword, pageable);
+        }
+
+        return result;
 
     }
 
