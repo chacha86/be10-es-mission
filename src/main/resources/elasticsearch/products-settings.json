@@ -9,6 +9,14 @@
           "nori_part_of_speech"
         ]
       },
+      "autocomplete_analyzer": {
+        "type": "custom",
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "edge_ngram_filter"
+        ]
+      },
       "korean_search_analyzer": {
         "type": "custom",
         "tokenizer": "nori_tokenizer_discard",
@@ -22,21 +30,24 @@
     "tokenizer": {
       "nori_tokenizer_mixed": {
         "type": "nori_tokenizer",
-        "user_dictionary_rules": ["갤노트"],
         "decompound_mode": "mixed"
       },
       "nori_tokenizer_discard": {
         "type": "nori_tokenizer",
-        "user_dictionary_rules": ["갤노트"],
         "decompound_mode": "discard"
       }
     },
     "filter": {
+      "edge_ngram_filter": {
+        "type": "edge_ngram",
+        "min_gram": 1,
+        "max_gram": 20
+      },
       "synonym_graph_filter": {
         "type": "synonym_graph",
         "synonyms": [
           "맥북, macbook, 맥북프로, macbook pro",
-          "갤럭시노트, 갤노트"
+          "핸드폰, 스마트폰, 휴대폰"
         ]
       }
     }

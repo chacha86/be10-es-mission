@@ -7,6 +7,7 @@ import com.back.domain.search.repository.SearchProductRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
@@ -53,5 +54,11 @@ public class SearchService {
 		searchProductRepository.saveAll(products);
 
 		log.debug("검색용 상품 {}건 저장", products.size());
+	}
+
+	public List<String> autoComplete(String keyword) {
+		return searchProductRepository.findByAutoName(keyword, PageRequest.of(0, 5))
+			.map(SearchProduct::getName)
+			.getContent();
 	}
 }

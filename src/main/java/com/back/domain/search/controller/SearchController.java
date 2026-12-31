@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/search")
 @RequiredArgsConstructor
@@ -28,4 +30,10 @@ public class SearchController {
 	) {
 		return searchService.search(keyword, category, PageRequest.of(page, size));
 	}
+
+	@GetMapping("/auto")
+	public List<String> autoComplete(@RequestParam @NotBlank String keyword) {
+		return searchService.autoComplete(keyword);
+	}
+
 }
