@@ -1,24 +1,32 @@
 server:
   port: 8080
+
 spring:
   application:
     name: back
+
   datasource:
     url: jdbc:h2:mem:db_dev;MODE=MySQL
     username: sa
     password:
     driver-class-name: org.h2.Driver
+    elasticsearch:
+      uris: http://localhost:9200
+
   jackson:
     serialization:
       indent-output: true
+
   data:
     web:
       pageable:
         serialization-mode: via-dto   # Page를 정해진 모양의 JSON으로 내보낸다
+
   jpa:
     hibernate:
       ddl-auto: create-drop
     open-in-view: false
+
 logging:
   level:
     com.back: DEBUG
