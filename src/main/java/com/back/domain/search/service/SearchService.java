@@ -24,10 +24,22 @@ public class SearchService {
     private final ElasticsearchOperations elasticsearchOperations;
 
     public Page<SearchProduct> search(String keyword, String category, Pageable pageable) {
-        if(category==null) {
-            return searchProductRepository.findByName (keyword, pageable);
+        //if(category==null) {
+        //    return searchProductRepository.findByName (keyword, pageable);
+        //}
+        //return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+
+        Page<SearchProduct> result = (category == null)
+                ? searchProductRepository.findByName(keyword, pageable)
+                : searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+
+        if (result.getTotalElements() == 0) {
+            return (category == null)
+                    ? searchProductRepository.findByNameFuzzy(keyword, pageable)
+                    : searchProductRepository.findByNameFuzzyAndCategory(keyword, category, pageable);
         }
-        return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+
+        return result;
     }
 
     // 검색용 사본을 비우고, 상품을 모두 다시 옮긴다 (연습용)
