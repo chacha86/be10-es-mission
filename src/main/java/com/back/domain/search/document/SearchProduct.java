@@ -25,12 +25,16 @@ public class SearchProduct {
     )
     private String name;
 
+    @Field(type = FieldType.Text, analyzer = "autocomplete_analyzer", searchAnalyzer = "standard")
+    private String autoName;
+
     @Field(type = FieldType.Keyword)
     private String category;
 
     public static SearchProduct from(Product product){
         return new SearchProduct(
                 String.valueOf(product.getId()),
+                product.getName(),
                 product.getName(),
                 product.getCategory()
         );
@@ -39,6 +43,7 @@ public class SearchProduct {
     public static SearchProduct from(ProductDto product){
         return new SearchProduct(
                 String.valueOf(product.getId()),
+                product.getName(),
                 product.getName(),
                 product.getCategory()
         );
