@@ -10,6 +10,8 @@ public interface SearchProductRepository extends ElasticsearchRepository<SearchP
     Page<SearchProduct> findByName(String keyword, Pageable pageable);
     Page<SearchProduct> findByNameAndCategory(String keyword, String category, Pageable pageable);
 
+    Page<SearchProduct> findByAutoName(String keyword, Pageable pageable);
+
     @Query("""
             {
               "match": {

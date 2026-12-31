@@ -8,10 +8,13 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -59,5 +62,11 @@ public class SearchService {
 
     public void save(Product product) {
         searchProductRepository.save(SearchProduct.from(product));
+    }
+
+    public List<String> autoComplete(String keyword) {
+        return searchProductRepository.findByAutoName(keyword, PageRequest.of(0, 5))
+                .map(SearchProduct::getName)
+                .getContent();
     }
 }
