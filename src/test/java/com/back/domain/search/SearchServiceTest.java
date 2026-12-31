@@ -21,7 +21,14 @@ class SearchServiceTest {
         assertThat(count("삼성 노트북")).isEqualTo(2);
     }
 
+    @Test
+    @DisplayName("카테고리로 거르면 진짜 노트북만 남는다")
+    void t2() {
+        assertThat(searchService.search("노트북", "전자기기", PageRequest.of(0, 10)).getTotalElements()).isEqualTo(3);
+        assertThat(searchService.search("노트북", "전자", PageRequest.of(0, 10)).getTotalElements()).isEqualTo(0);
+    }
+
     private long count(String keyword) {
-        return searchService.search(keyword, PageRequest.of(0, 10)).getTotalElements();
+        return searchService.search(keyword, null, PageRequest.of(0, 10)).getTotalElements();
     }
 }
