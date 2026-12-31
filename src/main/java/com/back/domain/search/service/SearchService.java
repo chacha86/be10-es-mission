@@ -1,5 +1,6 @@
 package com.back.domain.search.service;
 
+import com.back.domain.product.entity.Product;
 import com.back.domain.product.repository.ProductRepository;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.repository.SearchProductRepository;
@@ -10,7 +11,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
 import org.springframework.stereotype.Service;
-import com.back.domain.product.entity.Product;
 
 import java.util.List;
 
@@ -24,14 +24,22 @@ public class SearchService {
 
     public Page<SearchProduct> search(String keyword, String category, Pageable pageable) {
         if (category != null) {
-                       return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
-                   }
-        return searchProductRepository.findByName(keyword, pageable);
+            return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+        }
+
+        Page<SearchProduct> result = searchProductRepository.findByName(keyword, pageable);
+
+        // 하나도 없을 때만 오타를 봐주고 다시 찾는다
+        if (result.getTotalElements() == 0) {
+            return searchProductRepository.findByNameFuzzy(keyword, pageable);
+        }
+
+        return result;
     }
 
     public void save(Product product) {
-                searchProductRepository.save(SearchProduct.from(product));
-            }
+        searchProductRepository.save(SearchProduct.from(product));
+    }
 
     // 검색용 사본을 비우고, 상품을 모두 다시 옮긴다 (연습용)
     public void syncAll() {
