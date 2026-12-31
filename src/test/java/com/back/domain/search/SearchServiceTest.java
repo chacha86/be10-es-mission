@@ -75,6 +75,32 @@ class SearchServiceTest {
     }
 
     @Test
+    @DisplayName("자동완성은 상품명에 포함된 단어의 앞부분이 일치하는 후보만 반환한다")
+    void autoComplete_matchesWordPrefixes() {
+        // given
+        String keyword = "노트";
+
+        // when
+        var suggestions = searchService.autoComplete(keyword);
+
+        // then
+        assertThat(suggestions).containsExactlyInAnyOrder("노트북파우치", "노트 북커버", "삼성 노트북 펜");
+    }
+
+    @ParameterizedTest
+    @CsvSource({"삼성 노, 삼성 노트북 펜", "아이, 아이폰15 프로"})
+    @DisplayName("자동완성은 입력한 각 단어의 앞글자가 모두 일치해야 한다")
+    void autoComplete_matchesAllTypedPrefixes(String keyword, String expectedName) {
+        // given: 검색어와 기대 상품명은 CsvSource에서 제공한다.
+
+        // when
+        var suggestions = searchService.autoComplete(keyword);
+
+        // then
+        assertThat(suggestions).containsExactly(expectedName);
+    }
+
+    @Test
     @DisplayName("갤럭시노트를 등록하면 갤노트 약칭과 띄어 쓴 검색어로도 찾는다")
     void search_matchesGalaxyNoteAliases() {
         // given
