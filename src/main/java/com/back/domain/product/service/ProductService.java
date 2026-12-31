@@ -2,6 +2,7 @@ package com.back.domain.product.service;
 
 import com.back.domain.product.entity.Product;
 import com.back.domain.product.repository.ProductRepository;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,4 +28,8 @@ public class ProductService {
 
         return product;
     }
+
+  public List<Product> search(@NotBlank String keyword) {
+    return productRepository.findByNameContaining(keyword);
+  }
 }
