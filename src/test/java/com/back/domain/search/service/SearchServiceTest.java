@@ -1,5 +1,6 @@
 package com.back.domain.search.service;
 
+import com.back.domain.product.service.ProductService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,9 @@ class SearchServiceTest {
 
     @Autowired
     private SearchService searchService;
+
+    @Autowired
+    private ProductService productService;
 
     @Test
     @DisplayName("nori로 쪼개면 붙여 쓴 상품도 찾는다")
@@ -30,5 +34,13 @@ class SearchServiceTest {
 
     private long count(String keyword) {
         return searchService.search(keyword, null, PageRequest.of(0, 10)).getTotalElements();
+    }
+
+    @Test
+    @DisplayName("새로 등록한 상품도 검색된다")
+    void t3() {
+        productService.create("갤럭시워치", "전자기기", "새 상품", 300000);
+
+        assertThat(count("갤럭시")).isEqualTo(1);
     }
 }
