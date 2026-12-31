@@ -32,4 +32,9 @@ public interface SearchProductRepository
             Pageable pageable
     );
 
+    Page<SearchProduct> findByAutoName(
+            String keyword,
+            Pageable pageable
+    );
+
 }
