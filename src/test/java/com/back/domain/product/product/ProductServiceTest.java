@@ -1,4 +1,4 @@
-package com.back.domain.product;
+package com.back.domain.product.product;
 
 import com.back.domain.product.product.service.ProductService;
 import org.junit.jupiter.api.DisplayName;
