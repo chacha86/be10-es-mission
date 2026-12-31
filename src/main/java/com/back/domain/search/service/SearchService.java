@@ -26,7 +26,14 @@ public class SearchService {
     if (category != null) {
       return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
     }
-    return searchProductRepository.findByName(keyword, pageable);
+    Page<SearchProduct> result = searchProductRepository.findByName(keyword, pageable);
+
+    // 하나도 안나왔을 때만 오타를 봐주고 다시 찾음
+    if(result.getTotalElements() == 0) {
+      return searchProductRepository.findByNameFuzzy(keyword, pageable);
+    }
+
+    return result;
   }
 
   public void save(Product product) {
