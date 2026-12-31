@@ -3,6 +3,8 @@ server:
 spring:
   application:
     name: back
+  elasticsearch:
+    uris: http://localhost:9200
   datasource:
     url: jdbc:h2:mem:db_dev;MODE=MySQL
     username: sa

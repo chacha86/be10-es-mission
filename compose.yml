@@ -1,0 +1,11 @@
+name: shop-search
+services:
+  elasticsearch:
+    build: .
+    image: elasticsearch:nori
+    ports:
+      - "127.0.0.1:9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
