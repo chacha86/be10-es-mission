@@ -27,4 +27,8 @@ public class ProductService {
 
         return product;
     }
+
+    public List<Product> search(String keyword) {
+        return productRepository.findByNameContaining(keyword);
+    }
 }
