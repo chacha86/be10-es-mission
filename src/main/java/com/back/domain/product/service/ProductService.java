@@ -21,10 +21,16 @@ public class ProductService {
         return productRepository.findAll();
     }
 
+    public List<Product> search(String keyword){
+        return productRepository.findByNameContaining(keyword);
+    }
+
     @Transactional
     public Product create(String name, String category, String description, int price) {
         Product product = productRepository.save(new Product(name, category, description, price));
 
         return product;
     }
+
+
 }
