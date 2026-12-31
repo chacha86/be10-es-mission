@@ -43,8 +43,19 @@ public class SearchService {
         log.debug("검색용 상품 " +  dto.getName() + "저장");
     }
 
+
     public Page<SearchProduct> searchUseCategory(String keyword, String category, Pageable pageable){
-        if(category == null || category.isBlank()) return searchProductRepository.findByName(keyword, pageable);
-        return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+        if(category != null && !category.isBlank()){
+            return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+        }
+
+        Page<SearchProduct> result = searchProductRepository.findByName(keyword, pageable);
+
+        if(result.getTotalElements() == 0){
+            return searchProductRepository.findByNameFuzzy(keyword, pageable);
+        }
+
+        return result;
+
     }
 }
