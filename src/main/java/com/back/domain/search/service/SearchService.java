@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.text.Normalizer;
 import java.util.List;
 
 @Service
@@ -51,6 +52,9 @@ public class SearchService {
         if(category == null){
             result = searchProductRepository.findByName(keyword, pageable);
             if(result.getTotalElements() == 0) result = searchProductRepository.findByNameFuzzy(keyword, pageable);
+            if(result.getTotalElements() == 0) result = searchProductRepository.findByNormalizedNameAndFuzzy(
+                    Normalizer.normalize(keyword, Normalizer.Form.NFD),
+                    pageable);
         }
         else{
             result =  searchProductRepository.findByNameAndCategory(keyword, category, pageable);

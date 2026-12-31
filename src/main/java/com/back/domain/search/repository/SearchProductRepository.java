@@ -35,4 +35,16 @@ public interface SearchProductRepository extends ElasticsearchRepository<SearchP
             }
             """)
     Page<SearchProduct> findByNameAndCategoryFuzzy(String keyword, String Category, Pageable pageable);
+
+    @Query("""
+            {
+              "match": {
+                "normalizedName": {
+                  "query": "?0",
+                  "fuzziness": "AUTO"
+                }
+              }
+            }
+            """)
+    Page<SearchProduct> findByNormalizedNameAndFuzzy(String normalizedKeyword, Pageable pageable);
 }
