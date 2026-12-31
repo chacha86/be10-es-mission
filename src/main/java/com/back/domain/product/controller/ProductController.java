@@ -1,7 +1,7 @@
-package com.back.domain.product.product.controller;
+package com.back.domain.product.controller;
 
-import com.back.domain.product.product.entity.Product;
-import com.back.domain.product.product.service.ProductService;
+import com.back.domain.product.entity.Product;
+import com.back.domain.product.service.ProductService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;

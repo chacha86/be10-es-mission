@@ -1,4 +1,4 @@
-package com.back.domain.product.product.entity;
+package com.back.domain.product.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

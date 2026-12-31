@@ -1,6 +1,6 @@
 package com.back.domain.search.document;
 
-import com.back.domain.product.product.entity.Product;
+import com.back.domain.product.entity.Product;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
