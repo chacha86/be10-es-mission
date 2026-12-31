@@ -1,5 +1,6 @@
 package com.back.domain.search.service;
 
+import com.back.domain.product.entity.Product;
 import com.back.domain.product.repository.ProductRepository;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.repository.SearchProductRepository;
@@ -7,7 +8,6 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
@@ -45,5 +45,9 @@ public class SearchService {
     public Page<SearchProduct> search(@NotBlank String keyword, String category, Pageable pageable) {
         if(category == null) return searchProductRepository.findByName(keyword, pageable);
         return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+    }
+
+    public void save(Product product) {
+        searchProductRepository.save(SearchProduct.from(product));
     }
 }
