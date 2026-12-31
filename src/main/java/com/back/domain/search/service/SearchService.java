@@ -1,5 +1,6 @@
 package com.back.domain.search.service;
 
+import com.back.domain.product.entity.Product;
 import com.back.domain.product.repository.ProductRepository;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.repository.SearchProductRepository;
@@ -27,6 +28,10 @@ public class SearchService {
         }
 
         return searchProductRepository.findByName(keyword, pageable);
+    }
+
+    public void save(Product product) {
+        searchProductRepository.save(SearchProduct.from(product));
     }
 
     // 검색용 사본을 비우고, 상품을 모두 다시 옮긴다 (연습용)
