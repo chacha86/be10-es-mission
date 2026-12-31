@@ -2,6 +2,8 @@ package com.back.domain.search.controller;
 
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.service.SearchService;
+import com.back.domain.search.service.request.SearchProductCondition;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -21,10 +23,10 @@ public class SearchController {
 
     @GetMapping
     public Page<SearchProduct> search(
-            @RequestParam @NotBlank String keyword,
             @RequestParam(defaultValue = "0") @Min(0) int page,
-            @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size
-    ) {
-        return searchService.search(keyword, PageRequest.of(page, size));
+            @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size,
+            @Valid SearchProductCondition condition
+            ) {
+        return searchService.search(condition, PageRequest.of(page, size));
     }
 }

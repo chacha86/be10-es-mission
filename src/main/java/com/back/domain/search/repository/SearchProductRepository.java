@@ -10,4 +10,8 @@ public interface SearchProductRepository extends
         ElasticsearchRepository<SearchProduct, String> {
 
     Page<SearchProduct> findByName(@NotBlank String keyword, Pageable pageable);
+
+    Page<SearchProduct> findByNameAndCategory(@NotBlank String keyword,
+                                              @NotBlank String category,
+                                              Pageable pageable);
 }
