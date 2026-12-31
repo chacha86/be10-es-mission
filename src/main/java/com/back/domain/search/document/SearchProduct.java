@@ -19,7 +19,7 @@ public class SearchProduct {
   private String id;
 
   // elasticsearch에서 새롭게 도입되는 방식
-  @Field(type = FieldType.Text, analyzer = "korean_index_analyzer")
+  @Field(type = FieldType.Text, analyzer = "korean_index_analyzer", searchAnalyzer = "korean_search_analyzer")
   private String name;
 
   @Field(type = FieldType.Keyword)
