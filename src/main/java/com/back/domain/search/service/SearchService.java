@@ -40,4 +40,9 @@ public class SearchService {
     public Page<SearchProduct> search(String keyword, Pageable pageable){
         return searchProductRepository.findByName(keyword, pageable);
     }
+
+    public Page<SearchProduct> searchUseCategory(String keyword, String category, Pageable pageable){
+        if(category == null || category.isBlank()) return searchProductRepository.findByName(keyword, pageable);
+        return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
+    }
 }

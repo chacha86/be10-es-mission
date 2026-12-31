@@ -19,13 +19,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class SearchController {
     private final SearchService searchService;
 
-    @GetMapping
-    public Page<SearchProduct> search(
+
+    @GetMapping()
+    public Page<SearchProduct> searchCategory(
             @RequestParam @NotBlank String keyword,
+            @RequestParam(required = false) String category,
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size
-            ){
-        return searchService.search(keyword, PageRequest.of(page, size));
+    ){
+        return searchService.searchUseCategory(keyword, category, PageRequest.of(page, size));
     }
 
 }
