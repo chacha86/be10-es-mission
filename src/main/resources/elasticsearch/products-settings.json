@@ -8,12 +8,38 @@
           "lowercase",
           "nori_part_of_speech"
         ]
+      },
+      "korean_search_analyzer": {
+        "type": "custom",
+        "tokenizer": "nori_tokenizer_discard",
+        "filter": [
+          "lowercase",
+          "nori_part_of_speech",
+          "synonym_graph_filter"
+        ]
       }
     },
     "tokenizer": {
       "nori_tokenizer_mixed": {
         "type": "nori_tokenizer",
-        "decompound_mode": "mixed"
+        "decompound_mode": "mixed",
+        "type": "nori_tokenizer",
+        "user_dictionary_rules": ["갤노트"]
+      },
+      "nori_tokenizer_discard": {
+        "type": "nori_tokenizer",
+        "decompound_mode": "discard",
+        "type": "nori_tokenizer",
+        "user_dictionary_rules": ["갤노트"]
+      }
+    },
+    "filter": {
+      "synonym_graph_filter": {
+        "type": "synonym_graph",
+        "synonyms": [
+          "맥북, macbook, 맥북프로, macbook pro",
+          "갤럭시노트, 갤노트"
+        ]
       }
     }
   }
