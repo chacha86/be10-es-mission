@@ -25,8 +25,9 @@ public class SearchController {
   public Page<SearchProduct> search(
       @RequestParam @NotBlank String keyword,
       @RequestParam(defaultValue = "0") @Min(0) int page,
+      @RequestParam(required = false) String category,
       @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size
   ) {
-    return searchService.search(keyword, PageRequest.of(page, size));
+    return searchService.search(keyword, category, PageRequest.of(page, size));
   }
 }
