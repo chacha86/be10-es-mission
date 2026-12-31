@@ -1,0 +1,40 @@
+package com.back.domain.search.service;
+
+import com.back.domain.product.repository.ProductRepository;
+import com.back.domain.search.document.SearchProduct;
+import com.back.domain.search.repository.SearchProductRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
+import org.springframework.data.elasticsearch.core.IndexOperations;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class SearchService {
+    private final ProductRepository productRepository;
+    private final SearchProductRepository searchProductRepository;
+    private final ElasticsearchOperations elasticsearchOperations;
+
+    public void syncAll() {
+        IndexOperations indexOps = elasticsearchOperations.indexOps(SearchProduct.class); //인덱스 설정과 관련된 Spring의 인터페이스
+
+        // 비우기
+        indexOps.delete();
+        indexOps.createWithMapping();
+
+        //상품 가져오기
+        List<SearchProduct> products = productRepository.findAll()
+                .stream()
+                .map(SearchProduct::from) //Product -> SearchProduct로 바꾸는 메소드  사용
+                .toList();
+
+        //한꺼번에 가져오고
+        searchProductRepository.saveAll(products);
+
+        log.debug("검색용 상품 {}건 저장", products.size());
+    }
+}
