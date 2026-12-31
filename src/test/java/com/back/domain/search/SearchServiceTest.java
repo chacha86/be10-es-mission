@@ -46,6 +46,13 @@ class SearchServiceTest {
         assertThat(count("핸드폰")).isEqualTo(3);
     }
 
+    @Test
+    @DisplayName("하나도 없으면 오타를 봐준다")
+    void t5() {
+        assertThat(count("놑트북")).isEqualTo(4);
+        assertThat(count("키볻드")).isEqualTo(0);
+    }
+
     private long count(String keyword) {
         return searchService.search(keyword, null, PageRequest.of(0, 10)).getTotalElements();
     }
