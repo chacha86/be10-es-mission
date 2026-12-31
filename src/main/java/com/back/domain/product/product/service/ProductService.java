@@ -1,7 +1,7 @@
-package com.back.domain.product.service;
+package com.back.domain.product.product.service;
 
-import com.back.domain.product.entity.Product;
-import com.back.domain.product.repository.ProductRepository;
+import com.back.domain.product.product.entity.Product;
+import com.back.domain.product.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,5 +26,9 @@ public class ProductService {
         Product product = productRepository.save(new Product(name, category, description, price));
 
         return product;
+    }
+
+    public List<Product> search(String keyword) {
+        return productRepository.findByNameContaining(keyword);
     }
 }

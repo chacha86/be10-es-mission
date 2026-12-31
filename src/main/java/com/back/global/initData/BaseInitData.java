@@ -1,6 +1,6 @@
 package com.back.global.initData;
 
-import com.back.domain.product.service.ProductService;
+import com.back.domain.product.product.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
