@@ -60,5 +60,6 @@ public class BaseInitData {
         productService.create("USB 허브", "액세서리", "USB 3.0 4포트 허브", 25000);
         productService.create("HDMI 케이블", "액세서리", "4K HDMI 2.1 케이블", 18000);
         productService.create("65W 충전어댑터", "액세서리", "PD 65W 고속 충전기", 35000);
+
     }
 }
