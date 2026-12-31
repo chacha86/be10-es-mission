@@ -1,6 +1,7 @@
 package com.back.domain.product.search.service;
 
 
+import com.back.domain.product.product.entity.Product;
 import com.back.domain.product.product.repository.ProductRepository;
 import com.back.domain.product.search.document.SearchProduct;
 import com.back.domain.product.search.repository.SearchProductRepository;
@@ -42,5 +43,9 @@ public class SearchService {
             return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
         }
         return searchProductRepository.findByName(keyword, pageable);
+    }
+
+    public void save(Product product) {
+        searchProductRepository.save(SearchProduct.from(product));
     }
 }
