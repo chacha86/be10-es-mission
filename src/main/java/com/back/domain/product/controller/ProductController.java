@@ -40,4 +40,14 @@ public class ProductController {
                 request.name(), request.category(), request.description(), request.price()
         );
     }
+
+    @PutMapping("/{id}")
+    public Product modify(@PathVariable long id, @RequestBody @Valid CreateProductRequest request) {
+        return productService.update(id, request.name(), request.category(), request.description(), request.price());
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable long id) {
+        productService.delete(id);
+    }
 }

@@ -30,11 +30,17 @@
     "tokenizer": {
       "nori_tokenizer_mixed": {
         "type": "nori_tokenizer",
-        "decompound_mode": "mixed"
+        "decompound_mode": "mixed",
+        "user_dictionary_rules": [
+          "갤노트", "에어팟"
+        ]
       },
       "nori_tokenizer_discard": {
         "type": "nori_tokenizer",
-        "decompound_mode": "discard"
+        "decompound_mode": "discard",
+        "user_dictionary_rules": [
+          "갤노트", "에어팟"
+        ]
       }
     },
     "filter": {
@@ -47,7 +53,9 @@
         "type": "synonym_graph",
         "synonyms": [
           "맥북, macbook, 맥북프로, macbook pro",
-          "핸드폰, 스마트폰, 휴대폰"
+          "핸드폰, 스마트폰, 휴대폰",
+          "갤럭시노트, 갤노트",
+          "이어폰 => 이어폰, 에어팟, airpods", "무선 이어폰 => 무선 이어폰, 에어팟, airpods"
         ]
       }
     }

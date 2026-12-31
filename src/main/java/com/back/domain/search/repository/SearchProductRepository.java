@@ -16,7 +16,8 @@ public interface SearchProductRepository extends ElasticsearchRepository<SearchP
               "match": {
                 "name": {
                   "query": "?0",
-                  "fuzziness": "AUTO"
+                  "fuzziness": "AUTO",
+                  "analyzer": "standard"
                 }
               }
             }

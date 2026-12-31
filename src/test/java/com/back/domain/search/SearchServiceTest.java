@@ -1,12 +1,15 @@
 package com.back.domain.search;
 
 import com.back.domain.product.service.ProductService;
+import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.service.SearchService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.PageRequest;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -57,6 +60,18 @@ class SearchServiceTest {
     @DisplayName("앞글자만 쳐도 후보가 나온다")
     void t6() {
         assertThat(searchService.autoComplete("노트")).containsExactlyInAnyOrder("노트북파우치", "노트 북커버", "삼성 노트북 펜");
+    }
+
+    @Test
+    @DisplayName("이어폰, 무선 이어폰으로 찾으면 에어팟도 나오고, 유선 이어폰으로 찾으면 안 나온다")
+    void t7() {
+        assertThat(names("이어폰")).containsExactlyInAnyOrder("무선 이어폰", "유선 이어폰", "에어팟 프로", "AirPods Max");
+        assertThat(names("무선 이어폰")).containsExactlyInAnyOrder("무선 이어폰", "에어팟 프로", "AirPods Max");
+        assertThat(names("유선 이어폰")).containsExactly("유선 이어폰");
+    }
+
+    private List<String> names(String keyword) {
+        return searchService.search(keyword, null, PageRequest.of(0, 10)).map(SearchProduct::getName).getContent();
     }
 
     private long count(String keyword) {
