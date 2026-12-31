@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.PageRequest;
 
 import java.util.List;
 
@@ -37,6 +38,12 @@ public class SearchService {
         return result;
     }
 
+    public List<String> autoComplete(String keyword) {
+        return searchProductRepository.findByAutoName(keyword, PageRequest.of(0, 5))
+                .map(SearchProduct::getName)
+                .getContent();
+            }
+    
     public void save(Product product) {
         searchProductRepository.save(SearchProduct.from(product));
     }
