@@ -10,7 +10,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class ProductService {
+public class  ProductService {
     private final ProductRepository productRepository;
 
     public long count() {
@@ -19,6 +19,10 @@ public class ProductService {
 
     public List<Product> findAll() {
         return productRepository.findAll();
+    }
+
+    public List<Product> search(String keyword) {
+        return productRepository.findByNameContaining(keyword);
     }
 
     @Transactional
