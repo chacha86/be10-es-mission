@@ -22,8 +22,15 @@ public class SearchService {
     private final SearchProductRepository searchProductRepository;
     private final ElasticsearchOperations elasticsearchOperations;
 
-    public Page<SearchProduct> search(String keyword, Pageable pageable) {
-        return searchProductRepository.findByName(keyword, pageable);
+    public Page<SearchProduct> search(String keyword, String category, Pageable pageable) {
+
+        if (category == null || category.isBlank()) {
+            return searchProductRepository.findByName(keyword, pageable);
+        }
+
+        return searchProductRepository.findByNameAndCategory(
+                keyword, category, pageable);
+
     }
 
     public void syncAll() {

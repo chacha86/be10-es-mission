@@ -10,4 +10,10 @@ public interface SearchProductRepository
 
     Page<SearchProduct> findByName(String keyword, Pageable pageable);
 
+    Page<SearchProduct> findByNameAndCategory(
+            String keyword,
+            String category,
+            Pageable pageable
+    );
+
 }
