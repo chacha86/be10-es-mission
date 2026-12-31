@@ -9,6 +9,8 @@ import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 import org.springframework.data.elasticsearch.annotations.Setting;
 
+import java.text.Normalizer;
+
 @Document(indexName = "products")
 @Setting(settingPath = "elasticsearch/products-settings.json")
 @Getter
@@ -34,13 +36,22 @@ public class SearchProduct {
     )
     private String autoName;
 
+    @Field(
+            type = FieldType.Text,
+            analyzer = "whitespace"
+    )
+    private String jamoName;
+
     public static SearchProduct from(Product product) {
         return new SearchProduct(
                 String.valueOf(product.getId()),
                 product.getName(),
                 product.getCategory(),
-                product.getName()
+                product.getName(),
+                Normalizer.normalize(
+                        product.getName(),
+                        Normalizer.Form.NFD
+                )
         );
     }
-
 }

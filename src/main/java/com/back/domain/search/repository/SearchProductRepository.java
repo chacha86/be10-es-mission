@@ -37,4 +37,19 @@ public interface SearchProductRepository
             Pageable pageable
     );
 
+    @Query("""
+        {
+          "match": {
+            "jamoName": {
+              "query": "?0",
+              "fuzziness": "AUTO"
+            }
+          }
+        }
+        """)
+    Page<SearchProduct> findByJamoNameFuzzy(
+            String keyword,
+            Pageable pageable
+    );
+
 }

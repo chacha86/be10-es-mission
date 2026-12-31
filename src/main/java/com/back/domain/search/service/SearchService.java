@@ -13,6 +13,7 @@ import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
 import org.springframework.stereotype.Service;
 
+import java.text.Normalizer;
 import java.util.List;
 
 @Service
@@ -25,8 +26,11 @@ public class SearchService {
     private final ElasticsearchOperations elasticsearchOperations;
 
     public void save(Product product) {
-
         searchProductRepository.save(SearchProduct.from(product));
+    }
+
+    public void delete(Long productId) {
+        searchProductRepository.deleteById(String.valueOf(productId));
     }
 
     public List<String> autoComplete(String keyword) {
@@ -39,16 +43,23 @@ public class SearchService {
 
     public Page<SearchProduct> search(String keyword, String category, Pageable pageable) {
 
-        if (category != null && !category.isBlank()) {
-            return searchProductRepository.findByNameAndCategory(keyword, category,pageable);
-        }
-
         Page<SearchProduct> result =
                 searchProductRepository.findByName(keyword, pageable);
 
         if (result.getTotalElements() == 0) {
-            return searchProductRepository.findByNameFuzzy(
-                    keyword, pageable);
+            result = searchProductRepository.findByNameFuzzy(
+                    keyword, pageable
+            );
+        }
+
+        if (result.getTotalElements() == 0) {
+            String normalized = Normalizer.normalize(
+                    keyword, Normalizer.Form.NFD
+            );
+
+            result = searchProductRepository.findByJamoNameFuzzy(
+                    normalized, pageable
+            );
         }
 
         return result;
