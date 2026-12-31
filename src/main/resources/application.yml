@@ -8,6 +8,8 @@ spring:
     username: sa
     password:
     driver-class-name: org.h2.Driver
+  elasticsearch:
+    uris: http://localhost:9200
   jackson:
     serialization:
       indent-output: true
