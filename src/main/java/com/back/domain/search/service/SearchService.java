@@ -4,9 +4,11 @@ import com.back.domain.product.repository.ProductRepository;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.repository.SearchProductRepository;
 import com.back.domain.search.service.request.SearchProductCondition;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
 import org.springframework.data.elasticsearch.core.IndexOperations;
@@ -59,5 +61,12 @@ public class SearchService {
         }
 
         return searchProductRepository.findByNameFuzzy(keyword, pageable);
+    }
+
+    public List<String> autoComplete(@NotBlank String keyword) {
+        return searchProductRepository.findByAutoName(keyword, PageRequest.of(0, 5))
+                .stream()
+                .map(SearchProduct::getName)
+                .toList();
     }
 }

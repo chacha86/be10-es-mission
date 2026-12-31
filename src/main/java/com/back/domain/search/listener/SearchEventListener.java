@@ -22,6 +22,7 @@ public class SearchEventListener {
         searchService.save(new SearchProduct(
                 event.id(),
                 event.name(),
+                event.name(),
                 event.description(),
                 event.category()
         ));

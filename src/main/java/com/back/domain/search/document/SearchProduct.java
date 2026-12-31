@@ -18,8 +18,15 @@ public class SearchProduct {
     @Id
     private String id;
 
-    @Field(type = FieldType.Text, analyzer = "korean_index_analyzer", searchAnalyzer = "korean_search_analyzer")
+    @Field(type = FieldType.Text,
+            analyzer = "korean_index_analyzer",
+            searchAnalyzer = "korean_search_analyzer")
     private String name;
+
+    @Field(type = FieldType.Text,
+            analyzer = "autocomplete_analyzer",
+            searchAnalyzer = "standard")
+    private String autoName;
 
     @Field(type = FieldType.Text)
     private String description;
@@ -30,6 +37,7 @@ public class SearchProduct {
     public static SearchProduct from(Product product) {
         return new SearchProduct(
                 product.getId().toString(),
+                product.getName(),
                 product.getName(),
                 product.getDescription(),
                 product.getCategory()

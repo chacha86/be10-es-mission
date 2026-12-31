@@ -26,4 +26,6 @@ public interface SearchProductRepository extends
                 }
             }""")
     Page<SearchProduct> findByNameFuzzy(String keyword, Pageable pageable);
+
+    Page<SearchProduct> findByAutoName(String keyword, Pageable pageable);
 }

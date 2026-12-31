@@ -19,6 +19,15 @@
           "nori_part_of_speech",
           "synonym_graph_filter"
         ]
+      },
+
+      "autocomplete_analyzer": {
+        "type": "custom",
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "edge_ngram_filter"
+        ]
       }
     },
 
@@ -41,6 +50,11 @@
           "맥북, macbook, 맥북프로, macbook pro",
           "핸드폰, 스마트폰, 휴대폰"
         ]
+      },
+      "edge_ngram_filter": {
+        "type": "edge_ngram",
+        "min_gram": "1",
+        "max_gram": "20"
       }
     }
   }
