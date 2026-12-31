@@ -1,5 +1,6 @@
 package com.back.domain.search.service;
 
+import com.back.domain.product.entity.Product;
 import com.back.domain.product.repository.ProductRepository;
 import com.back.domain.search.document.SearchProduct;
 import com.back.domain.search.repository.SearchProductRepository;
@@ -42,5 +43,9 @@ public class SearchService {
         searchProductRepository.saveAll(products);
 
         log.debug("검색용 상품 {}건 저장", products.size());
+    }
+
+    public void save(Product product) {
+        searchProductRepository.save(SearchProduct.from(product));
     }
 }
