@@ -27,4 +27,9 @@ public class ProductService {
 
         return product;
     }
+
+    @Transactional
+    public List<Product> search(String keyword){
+        return productRepository.findByNameContaining(keyword);
+    }
 }
