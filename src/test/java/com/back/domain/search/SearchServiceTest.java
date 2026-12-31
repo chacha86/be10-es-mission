@@ -1,5 +1,6 @@
 package com.back.domain.search;
 
+import com.back.domain.product.service.ProductService;
 import com.back.domain.search.service.SearchService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SearchServiceTest {
     @Autowired
     private SearchService searchService;
+    @Autowired
+    private ProductService productService;
 
     @Test
     @DisplayName("nori로 쪼개면 붙여 쓴 상품도 찾는다")
@@ -26,6 +29,14 @@ class SearchServiceTest {
     void t2() {
         assertThat(searchService.search("노트북", "전자기기", PageRequest.of(0, 10)).getTotalElements()).isEqualTo(3);
         assertThat(searchService.search("노트북", "전자", PageRequest.of(0, 10)).getTotalElements()).isEqualTo(0);
+    }
+
+    @Test
+    @DisplayName("새로 등록한 상품도 검색된다")
+    void t3() {
+        productService.create("갤럭시워치", "전자기기", "새 상품", 300000);
+
+        assertThat(count("갤럭시")).isEqualTo(1);
     }
 
     private long count(String keyword) {
