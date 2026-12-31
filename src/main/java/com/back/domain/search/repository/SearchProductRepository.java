@@ -4,6 +4,7 @@ import com.back.domain.search.document.SearchProduct;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.elasticsearch.annotations.Query;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 
 public interface SearchProductRepository extends
@@ -14,4 +15,15 @@ public interface SearchProductRepository extends
     Page<SearchProduct> findByNameAndCategory(@NotBlank String keyword,
                                               @NotBlank String category,
                                               Pageable pageable);
+
+    @Query("""
+            {
+                "match":{
+                    "name": {
+                        "query": "?0",
+                        "fuzziness": "AUTO"
+                    }
+                }
+            }""")
+    Page<SearchProduct> findByNameFuzzy(String keyword, Pageable pageable);
 }

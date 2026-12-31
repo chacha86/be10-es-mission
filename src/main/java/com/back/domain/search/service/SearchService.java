@@ -43,10 +43,21 @@ public class SearchService {
     }
 
     public Page<SearchProduct> search(SearchProductCondition condition, Pageable pageable) {
-        if (condition.isAllCategory())
-            return searchProductRepository.findByName(condition.keyword(), pageable);
+        if (condition.isAllCategory()) {
+            return searchAll(condition.keyword(), pageable);
+        }
 
         return searchProductRepository.findByNameAndCategory(
                 condition.keyword(), condition.category(), pageable);
+    }
+
+    private Page<SearchProduct> searchAll(String keyword, Pageable pageable) {
+        Page<SearchProduct> products = searchProductRepository.findByName(keyword, pageable);
+
+        if (products.getTotalElements() > 0) {
+            return products;
+        }
+
+        return searchProductRepository.findByNameFuzzy(keyword, pageable);
     }
 }
