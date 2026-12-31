@@ -30,7 +30,13 @@ public class SearchService {
         if(category!=null){
             return searchProductRepository.findByNameAndCategory(keyword, category, pageable);
         }
-        return searchProductRepository.findByName(keyword, pageable);
+        Page<SearchProduct> result = searchProductRepository.findByName(keyword, pageable);
+
+        // 하나도 없을 때만 오타를 봐주고 다시 찾는다
+        if(result.getTotalElements()==0){
+            return searchProductRepository.findByNameFuzzy(keyword, pageable);
+        }
+        return result;
     }
 
     // 검색용 사본을 비우고, 상품을 모두 다시 옮긴다 (연습용)
