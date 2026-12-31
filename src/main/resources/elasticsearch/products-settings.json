@@ -9,6 +9,14 @@
           "nori_part_of_speech"
         ]
       },
+      "autocomplete_analyzer": {
+        "type": "custom",
+        "tokenizer": "standard",
+        "filter": [
+          "lowercase",
+          "edge_ngram_filter"
+        ]
+      },
       "korean_search_analyzer": {
         "type": "custom",
         "tokenizer": "nori_tokenizer_discard",
@@ -30,6 +38,11 @@
       }
     },
     "filter": {
+      "edge_ngram_filter": {
+        "type": "edge_ngram",
+        "min_gram": 1,
+        "max_gram": 20
+      },
       "synonym_graph_filter": {
         "type": "synonym_graph",
         "synonyms": [
